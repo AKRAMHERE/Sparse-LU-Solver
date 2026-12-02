@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/plot_results.py [results/results.csv] [docs]
 Writes fill_in.png, factor_time.png, solve_time.png into the output folder and a markdown
-summary table (largest size of every case) to results/summary.md.
+summary table (largest size of every case) to summary.md.
 """
 import sys
 from pathlib import Path
@@ -109,9 +109,9 @@ def main():
         for _, r in d[d.n == d.n.max()].sort_values("ordering", ascending=False).iterrows():
             rows.append(f"| {case} | {r.n} | {r.ordering} | {r.bandwidth} | {r.nnz_L + r.nnz_U:,} | "
                         f"{r.fill_factor:.2f} | {r.order_ms:.2f} | {r.factor_ms:.2f} | {r.solve_ms:.3f} |")
-    Path("results/summary.md").write_text("\n".join(rows) + "\n")
+    (csv.parent / "summary.md").write_text("\n".join(rows) + "\n")
     print("\n".join(rows))
-    print(f"\nwrote 3 PNGs to {out}/ and results/summary.md")
+    print(f"\nwrote 3 PNGs to {out}/ and {csv.parent}/summary.md")
 
 
 if __name__ == "__main__":
