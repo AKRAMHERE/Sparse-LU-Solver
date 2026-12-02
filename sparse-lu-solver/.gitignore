@@ -1,0 +1,20 @@
+# build output
+build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+
+# scratch benchmark output (results/results.csv and docs/*.png are tracked on purpose)
+*.tmp
+quick*.csv
